@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — Ember Vale Tactics</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="crest">♜</div>
+      <div>
+        <h1>ASHEN BANNER</h1>
+        <p>Ember Vale · a turn-based tactics battle</p>
+      </div>
+    </div>
+    <div id="objective">
+      <strong>Objective</strong>
+      <span>Defeat Warlord Vex and the Ember host. Keep at least one hero standing.</span>
+    </div>
+    <div id="roundbox"><span id="phaseLabel">PLAYER PHASE</span><strong id="roundLabel">Round 1</strong></div>
+  </header>
+
+  <main id="layout">
+    <section id="boardWrap">
+      <canvas id="board" width="768" height="576" tabindex="0" aria-label="Tactics grid"></canvas>
+      <div id="banner" class="hidden"><h2 id="bannerTitle">Victory</h2><p id="bannerText"></p><button id="bannerBtn">Play again</button></div>
+      <div id="hintbar">
+        <span><b>Mouse</b> click hero → blue tile moves → red foe attacks</span>
+        <span><b>Keys</b> WASD/arrows cursor · Enter select · Tab next hero · Q ability · E end turn</span>
+      </div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="orderPanel">
+        <h3>Turn order <small>by speed</small></h3>
+        <ol id="turnOrder"></ol>
+      </section>
+
+      <section class="panel" id="unitPanel">
+        <h3 id="unitName">Select a hero</h3>
+        <div id="unitStats">Blue tiles are movement. Red rings are weapon range. Forests grant cover, hills grant reach, forts heal.</div>
+        <div id="forecast"></div>
+        <div id="actions">
+          <button id="abilityBtn" disabled>Ability (Q)</button>
+          <button id="waitBtn" disabled>Wait</button>
+          <button id="undoBtn" disabled>Undo move</button>
+        </div>
+      </section>
+
+      <section class="panel" id="armyPanel">
+        <div class="army"><span class="dot heroDot"></span><b id="heroCount">5 heroes</b><span id="heroHp"></span></div>
+        <div class="army"><span class="dot foeDot"></span><b id="foeCount">7 enemies</b><span id="foeHp"></span></div>
+        <button id="endBtn">End turn ⏎</button>
+        <div class="rowBtns"><button id="restartBtn">Restart</button><button id="soundBtn">Sound: on</button><button id="helpBtn">How to play</button></div>
+      </section>
+
+      <section class="panel" id="logPanel">
+        <h3>Battle log</h3>
+        <ul id="log"></ul>
+      </section>
+    </aside>
+  </main>
+  <div id="help" class="hidden">
+    <div id="helpCard">
+      <h2>How to play</h2>
+      <p>Each round your five heroes act in any order, then the Ember host replies. A hero may move once and then attack, heal, use an ability, or wait.</p>
+      <ul>
+        <li><b>Terrain:</b> forest = +2 defence, harder to hit; hill = +1 range for archers &amp; mages; fort = +3 defence and heals 4 HP each round; river is impassable except at the bridge.</li>
+        <li><b>Counterattacks:</b> a defender in range strikes back, so check the forecast before committing.</li>
+        <li><b>Abilities</b> cool down for 3 rounds: Power Strike, Volley, Ember Nova, Mend, Lance Charge.</li>
+        <li><b>Levels:</b> landing blows earns XP; level-ups raise attack, defence and health.</li>
+        <li><b>Keyboard:</b> WASD/arrows move the cursor, Enter selects/confirms, Tab cycles heroes, Q ability, Esc cancels, E ends the turn.</li>
+      </ul>
+      <button id="helpClose">To battle</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
